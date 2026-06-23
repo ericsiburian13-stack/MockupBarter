@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alat Peraga Interaktif - Teori Uang</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- RESET & BASIC STYLES --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+        }
+
+        body {
+            background-color: #090d16;
+            font-family: 'Poppins', sans-serif;
+            color: #e2e8f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden; /* Mencegah scrolling halaman utama */
+        }
+
+        /* --- FIXED CONTAINER MOCKUP (916 x 516) --- */
+        .mpi-frame {
+            width: 916px;
+            height: 516px;
+            max-width: 916px;
+            max-height: 516px;
+            background: radial-gradient(circle at top left, #1e293b, #0f172a, #020617);
+            border: 2px solid #eab308; /* Gold accent untuk ekonomi */
+            border-radius: 14px;
+            box-shadow: 0 0 30px rgba(234, 179, 8, 0.2), inset 0 0 15px rgba(0, 0, 0, 0.6);
+            overflow: hidden;
+            position: relative;
+            padding: 15px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        /* --- DEKORASI BACKGROUND CYBER --- */
+        .mpi-frame::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: linear-gradient(rgba(234, 179, 8, 0.04) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(234, 179, 8, 0.04) 1px, transparent 1px);
+            background-size: 20px 20px;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* --- HEADER SECTION --- */
+        .mpi-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(234, 179, 8, 0.3);
+            padding-bottom: 10px;
+            z-index: 2;
+        }
+
+        .title-area h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            color: #eab308;
+            text-shadow: 0 0 10px rgba(234, 179, 8, 0.4);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .title-area p {
+            font-size: 11px;
+            color: #94a3b8;
+            margin-top: 2px;
+            font-weight: 500;
+        }
+
+        .title-area .fase-badge {
+            background: #10b981; /* Green accent */
+            color: #ffffff;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 10px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: bold;
+            margin-left: 5px;
+            vertical-align: middle;
+        }
+
+        .meta-area {
+            text-align: right;
+        }
+
+        .meta-area .author {
+            font-size: 12px;
+            font-weight: 600;
+            color: #ffffff;
+        }
+
+        .meta-area .school {
+            font-size: 10px;
+            color: #cbd5e1;
+            opacity: 0.85;
+        }
+
+        /* --- MAIN DASHBOARD LAYOUT --- */
+        .mpi-main {
+            display: grid;
+            grid-template-columns: 1.3fr 1.7fr; /* Rasio lebar kolom kiri dan kanan */
+            gap: 15px;
+            height: calc(100% - 65px);
+            margin-top: 12px;
+            z-index: 2;
+        }
+
+        /* KOLOM KIRI: MATERI, PROSEDUR, EVALUASI */
+        .materi-column {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            height: 100%;
+            overflow-y: auto; /* Memungkinkan scroll internal jika konten melebihi batas */
+            padding-right: 5px;
+        }
+
+        /* Custom Scrollbar untuk kolom kiri */
+        .materi-column::-webkit-scrollbar { width: 4px; }
+        .materi-column::-webkit-scrollbar-thumb { background: rgba(234, 179, 8, 0.4); border-radius: 2px; }
+
+        .glass-card {
+            background: rgba(30, 41, 59, 0.5);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(234, 179, 8, 0.2);
+            border-radius: 8px;
+            padding: 10px 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            flex-shrink: 0;
+        }
+
+        .glass-card h2 {
+            font-size: 12px;
+            font-weight: 600;
+            color: #38bdf8; /* Light blue */
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .glass-card p, .glass-card li {
+            font-size: 10.5px;
+            line-height: 1.4;
+            color: #cbd5e1;
+        }
+
+        .glass-card ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            margin-top: 5px;
+        }
+
+        .glass-card li {
+            display: flex;
+            align-items: flex-start;
+            gap: 6px;
+        }
+
+        .glass-card li i {
+            color: #eab308;
+            font-size: 9px;
+            margin-top: 3px;
+        }
+
+        /* Kuis Interaktif Styles */
+        .quiz-question {
+            font-size: 11px;
+            font-weight: 500;
+            color: #fff;
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+
+        .quiz-options {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 5px;
+        }
+
+        .quiz-btn {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            color: #cbd5e1;
+            padding: 6px 10px;
+            border-radius: 4px;
+            font-size: 10px;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .quiz-btn:hover {
+            background: rgba(56, 189, 248, 0.15);
+            border-color: #38bdf8;
+            color: #fff;
+        }
+
+        .quiz-btn.correct:active, .quiz-btn.correct:focus {
+            background: rgba(16, 185, 129, 0.2);
+            border-color: #10b981;
+            color: #10b981;
+            font-weight: 600;
+        }
+
+        .opt-label {
+            background: rgba(255, 255, 255, 0.1);
+            width: 16px;
+            height: 16px;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            font-size: 9px;
+            font-weight: bold;
+        }
+
+        /* KOLOM KANAN: AR / 3D SIMULATION ZONE */
+        .simulation-column {
+            background: #020617;
+            border: 1.5px solid rgba(234, 179, 8, 0.4);
+            border-radius: 10px;
+            position: relative;
+            overflow: hidden;
+            height: 100%;
+            box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Area Embed Iframe */
+        .embed-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 3;
+            background: #020617; /* Memastikan background tidak tembus pandang */
+        }
+
+        /* Mengatur iframe agar memenuhi kontainer */
+        .embed-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Tampilan Visual Placeholder (Loading State) */
+        .ar-placeholder {
+            position: absolute;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            z-index: 1;
+            padding: 20px;
+        }
+
+        .ar-placeholder i.main-icon {
+            font-size: 50px;
+            color: rgba(234, 179, 8, 0.3);
+            animation: pulse 2s infinite ease-in-out;
+            margin-bottom: 12px;
+        }
+
+        .ar-placeholder h3 {
+            font-size: 14px;
+            color: #94a3b8;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.05); opacity: 1; }
+            100% { transform: scale(1); opacity: 0.8; }
+        }
+
+        .tech-badge {
+            position: absolute;
+            bottom: 10px;
+            right: 12px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 8px;
+            color: rgba(234, 179, 8, 0.5);
+            letter-spacing: 1px;
+            z-index: 4;
+            pointer-events: none; /* Agar klik tetap bisa diteruskan ke 3D */
+            background: rgba(2, 6, 23, 0.8);
+            padding: 3px 6px;
+            border-radius: 4px;
+            border: 1px solid rgba(234, 179, 8, 0.2);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="mpi-frame">
+        
+        <div class="mpi-header">
+            <div class="title-area">
+                <h1>Uang Sebagai Alat Tukar <span class="fase-badge">Fase E</span></h1>
+                <p><i class="fa-solid fa-money-bill-transfer"></i> Konsep dan Teori Uang yang Sah</p>
+            </div>
+            <div class="meta-area">
+                <div class="author">Eric Sapetra Siburian S.Pd.,Gr.,M.Pd</div>
+                <div class="school">Alat Peraga Interaktif - Ekonomi SMA Kelas X</div>
+            </div>
+        </div>
+
+        <div class="mpi-main">
+            
+            <div class="materi-column">
+                
+                <div class="glass-card">
+                    <h2><i class="fa-solid fa-bullseye"></i> Tujuan Pembelajaran</h2>
+                    <p>Peserta didik mampu menganalisis konsep uang sebagai alat tukar secara bertanggungjawab dan menemukan teori uang secara kritis.</p>
+                </div>
+
+                <div class="glass-card">
+                    <h2><i class="fa-solid fa-book-open"></i> Teori Uang</h2>
+                    <ul>
+                        <li>
+                            <i class="fa-solid fa-circle-dot"></i>
+                            <span><strong>Teori Kuantitas (Irving Fisher):</strong> Perubahan nilai uang sejalan dengan jumlah uang beredar. (<i>M × V = P × T</i>)</span>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-circle-dot"></i>
+                            <span><strong>Motif Keynes:</strong> Seseorang memegang uang untuk tujuan: (1) Transaksi, (2) Berjaga-jaga, dan (3) Spekulasi.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="glass-card">
+                    <h2><i class="fa-solid fa-list-check"></i> Prosedur</h2>
+                    <ul>
+                        <li><i class="fa-solid fa-check"></i> <span>Arahkan atau amati objek 3D pada kolom simulasi di samping.</span></li>
+                        <li><i class="fa-solid fa-check"></i> <span>Analisis fungsi dan bentuk uang secara visual.</span></li>
+                        <li><i class="fa-solid fa-check"></i> <span>Jawab evaluasi singkat di bawah ini dengan tepat.</span></li>
+                    </ul>
+                </div>
+
+                <div class="glass-card" style="border-color: rgba(56, 189, 248, 0.4);">
+                    <h2><i class="fa-solid fa-pen-to-square"></i> Evaluasi Pemahaman</h2>
+                    <div class="quiz-question">
+                        Menurut J.M. Keynes, motif seseorang memegang uang tunai untuk menghadapi keadaan darurat seperti sakit mendadak disebut motif...
+                    </div>
+                    <div class="quiz-options">
+                        <button class="quiz-btn" onclick="alert('Jawaban Kurang Tepat. Coba lagi!')"><span class="opt-label">A</span> Spekulasi</button>
+                        <button class="quiz-btn" onclick="alert('Jawaban Kurang Tepat. Coba lagi!')"><span class="opt-label">B</span> Transaksi</button>
+                        <button class="quiz-btn correct" onclick="alert('Tepat Sekali! Motif berjaga-jaga digunakan untuk keperluan tak terduga.')"><span class="opt-label">C</span> Berjaga-jaga</button>
+                        <button class="quiz-btn" onclick="alert('Jawaban Kurang Tepat. Coba lagi!')"><span class="opt-label">D</span> Investasi</button>
+                        <button class="quiz-btn" onclick="alert('Jawaban Kurang Tepat. Coba lagi!')"><span class="opt-label">E</span> Akumulasi Kekayaan</button>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="simulation-column">
+                
+                <div class="ar-placeholder">
+                    <i class="fa-solid fa-vr-cardboard main-icon"></i>
+                    <h3>MEMUAT ASSEMBLR 3D...</h3>
+                </div>
+
+                <div class="embed-container">
+                    <iframe 
+                        src="https://viewer.assemblrworld.com/Embed/-ZEZfYdxhsRwUFyq5QJ6" 
+                        allow="camera; microphone; gyroscope; accelerometer; magnetometer; xr-spatial-tracking; fullscreen" 
+                        allowfullscreen="true" 
+                        webkitallowfullscreen="true" 
+                        mozallowfullscreen="true">
+                    </iframe>
+                </div>
+
+                <div class="tech-badge">AR MODULE READY</div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
